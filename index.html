@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin-left: 100px;
+            background-image: url(./M4eE3l.png);
+            background-size: cover;
+            color: white;
+        }
+
+        body h2 {
+            margin-left: 35px;
+            text-shadow: 3px 3px 5px gray;
+            position: relative;
+            bottom: 25px;
+        }
+
+        body img {
+            height: 30px;
+            width: 30px;
+            position: relative;
+            right: 80px;
+            top: 15px;
+            border: 2px solid white;
+            border-radius: 50%;
+            animation: slide 2s ease-in-out infinite;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(3px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .row {
+            display: flex;
+        }
+
+        .cell {
+            border: 2px solid white;
+            height: 60px;
+            width: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #8C1007;
+            box-shadow: 3px 3px 10px rgba(255, 255, 255, 0.5);
+            position: relative;
+            bottom: 30px;
+        }
+
+        .cell:hover {
+            background-color: green;
+        }
+
+        button {
+            height: 100%;
+            width: 100%;
+            font-size: 30px;
+            color: white;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            color: rgb(255, 3, 3);
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 30px;
+        }
+
+        .status {
+            height: 150px;
+            width: 280px;
+            display: flex;
+            margin-left: 250px;
+            position: relative;
+            top: -45%;
+            background-color: white;
+            border-radius: 30px;
+        }
+
+        .status:hover {
+            transform: scale(1.01);
+        }
+
+        .status button {
+            height: 30px;
+            width: 70px;
+            background-color: black;
+            font-size: 10px;
+            color: white;
+            border-radius: 10px;
+            margin-top: 80px;
+            margin-left: 100px;
+            position: fixed;
+        }
+
+        .status button:hover {
+            border: 2px solid blueviolet;
+            color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+    <img src="./logo.jpg" alt="">
+    <h2>Let's play☺️</h2>
+    <div class="row">
+        <div class="cell"><button onclick="fun1(this)" id="bt1"></button></div>
+        <div class="cell"><button onclick="fun1(this)" id="bt2"></button></div>
+        <div class="cell"><button onclick="fun1(this)" id="bt3"></button></div>
+    </div>
+    <div class="row">
+        <div class="cell"><button onclick="fun1(this)" id="bt4"></button></div>
+        <div class="cell"><button onclick="fun1(this)" id="bt5"></button></div>
+        <div class="cell"><button onclick="fun1(this)" id="bt6"></button></div>
+    </div>
+    <div class="row">
+        <div class="cell"><button onclick="fun1(this)" id="bt7"></button></div>
+        <div class="cell"><button onclick="fun1(this)" id="bt8"></button></div>
+        <div class="cell"><button onclick="fun1(this)" id="bt9"></button></div>
+    </div>
+    <div class="status">
+        <h1 id="result" style="margin-left: 25px;"></h1>
+        <button id="btn" onclick="restart()">Restart</button>
+    </div>
+    <script>
+        let count = 0;
+        var final = document.getElementById('result');
+        a1 = document.getElementById("bt1");
+        a2 = document.getElementById("bt2");
+        a3 = document.getElementById("bt3");
+        a4 = document.getElementById("bt4");
+        a5 = document.getElementById("bt5");
+        a6 = document.getElementById("bt6");
+        a7 = document.getElementById("bt7");
+        a8 = document.getElementById("bt8");
+        a9 = document.getElementById("bt9");
+        function fun1(bt) {
+            if (bt.textContent !== "") return;
+            count++;
+            const symbol = count % 2 === 0 ? "O" : "X";
+            bt.textContent = symbol;
+            check();
+        }
+        function check() {
+            a = bt1.textContent;
+            b = bt2.textContent;
+            c = bt3.textContent;
+            d = bt4.textContent;
+            e = bt5.textContent;
+            f = bt6.textContent;
+            g = bt7.textContent;
+            h = bt8.textContent;
+            i = bt9.textContent;
+            var t = "Tied";
+
+            if (a == b == c == d == e == f == g == h == i != null) {
+                if (a && a == b && b == c)
+                    winner(a);
+                else if (a && a == d && d == g)
+                    winner(a);
+                else if (c && c == f && f == i)
+                    winner(c);
+                else if (a && a == d && d == g)
+                    winner(a);
+                else if (b && b == e && e == h)
+                    winner(b);
+                else if (d && d == e && e == f)
+                    winner(d);
+                else if (g && g == h && h == i)
+                    winner(h);
+                else if (a && a == e && e == i)
+                    winner(a);
+                else if (c && c == e && e == g)
+                    winner(c);
+                else if (count == 9)
+                    final.innerText = "Tied";
+            }
+        }
+        function winner(win) {
+            final.innerText = "The winner is" + " " + win;
+            if (final != null) {
+                a1.disabled = true;
+                a2.disabled = true;
+                a3.disabled = true;
+                a4.disabled = true;
+                a5.disabled = true;
+                a6.disabled = true;
+                a7.disabled = true;
+                a8.disabled = true;
+                a9.disabled = true;
+            }
+        }
+        function restart() {
+            count = 0;
+            a1.innerText = "";
+            a2.innerText = "";
+            a3.innerText = "";
+            a4.innerText = "";
+            a5.innerText = "";
+            a6.innerText = "";
+            a7.innerText = "";
+            a8.innerText = "";
+            a9.innerText = "";
+            final.innerText = "";
+            again();
+        }
+        function again() {
+            a1.disabled = false;
+            a2.disabled = false;
+            a3.disabled = false;
+            a4.disabled = false;
+            a5.disabled = false;
+            a6.disabled = false;
+            a7.disabled = false;
+            a8.disabled = false;
+            a9.disabled = false;
+        }
+    </script>
+</body>
+
+</html>
